@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👋 Información Personal — A1.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF6B6B;
+    --coral-light: #FFE8E8;
+    --teal: #4ECDC4;
+    --teal-light: #E0F7F6;
+    --yellow: #FFE66D;
+    --yellow-light: #FFFAE0;
+    --purple: #A78BFA;
+    --purple-light: #EDE9FE;
+    --green: #6BCB77;
+    --green-light: #E6F9E8;
+    --blue: #4D9DE0;
+    --blue-light: #E3F0FB;
+    --bg: #F8F7FF;
+    --card: #FFFFFF;
+    --text: #2D2B55;
+    --text-muted: #7C7A9B;
+    --border: #E8E6F5;
+    --shadow: 0 4px 20px rgba(45,43,85,0.08);
+    --shadow-hover: 0 8px 32px rgba(45,43,85,0.15);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .card-question {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+    top: -100px; right: -80px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -60px; left: -40px;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-size: clamp(28px, 7vw, 48px);
+    font-weight: 900;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .header p {
+    font-size: 16px;
+    opacity: 0.9;
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .header-emoji {
+    font-size: 60px;
+    margin-bottom: 12px;
+    display: block;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* PROGRESS BAR */
+  .progress-container {
+    background: white;
+    padding: 16px 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .progress-bar-track {
+    background: var(--border);
+    border-radius: 50px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 50px;
+    width: 0%;
+    transition: width 0.6s ease;
+  }
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .progress-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    border: none;
+  }
+  .progress-dot.done { background: #6BCB77; color: white; }
+  .progress-dot.active { background: #667eea; color: white; transform: scale(1.15); }
+
+  /* MAIN CONTENT */
+  .main { max-width: 720px; margin: 0 auto; padding: 32px 16px 80px; }
+
+  /* SECTION CARD */
+  .section {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text);
+  }
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* QUESTION CARDS */
+  .q-cards-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  .q-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.25s;
+    background: white;
+    position: relative;
+    overflow: hidden;
+  }
+  .q-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: #667eea; }
+  .q-card.expanded { border-color: #667eea; background: linear-gradient(135deg, #f8f7ff, #ede9fe); }
+  .q-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-question {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-translation {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .card-toggle {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--border);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .q-card.expanded .card-toggle { background: #667eea; color: white; }
+  .card-details {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.3s ease;
+  }
+  .q-card.expanded .card-details { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .card-example {
+    background: var(--green-light);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .card-example span {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.96); }
+  .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; box-shadow: 0 4px 12px rgba(102,126,234,0.4); }
+  .btn-primary:hover { box-shadow: 0 6px 20px rgba(102,126,234,0.5); transform: translateY(-1px); }
+  .btn-coral { background: var(--coral); color: white; box-shadow: 0 4px 12px rgba(255,107,107,0.3); }
+  .btn-teal { background: var(--teal); color: white; box-shadow: 0 4px 12px rgba(78,205,196,0.3); }
+  .btn-yellow { background: var(--yellow); color: var(--text); }
+  .btn-ghost { background: var(--border); color: var(--text); }
+  .btn-ghost:hover { background: #ddd; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-big {
+    padding: 16px 32px;
+    font-size: 17px;
+    border-radius: 16px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .btn-icon-only {
+    width: 44px; height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+  }
+
+  /* MATCHING GAME */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .match-item {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+  }
+  .match-item:hover { border-color: #667eea; background: var(--purple-light); }
+  .match-item.selected { border-color: #667eea; background: var(--purple-light); transform: scale(1.02); }
+  .match-item.correct { border-color: var(--green); background: var(--green-light); color: #2d7d38; }
+  .match-item.wrong { border-color: var(--coral); background: var(--coral-light); animation: shake 0.3s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+
+  /* SHADOWING */
+  .shadow-phrase {
+    background: linear-gradient(135deg, var(--blue-light), var(--purple-light));
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--blue);
+  }
+  .shadow-phrase-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .shadow-phrase-translation {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .shadow-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .self-rating {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .star-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    transition: transform 0.15s;
+    line-height: 1;
+  }
+  .star-btn:hover { transform: scale(1.3); }
+
+  /* QUIZ GAME */
+  .quiz-item {
+    background: var(--yellow-light);
+    border: 2px solid var(--yellow);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .quiz-item-text { font-size: 16px; font-weight: 700; flex: 1; }
+  .quiz-btns { display: flex; gap: 8px; }
+  .quiz-btn {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .quiz-btn:hover { border-color: #667eea; }
+  .quiz-btn.selected-pregunta { background: var(--purple); border-color: var(--purple); color: white; }
+  .quiz-btn.selected-respuesta { background: var(--teal); border-color: var(--teal); color: white; }
+  .quiz-btn.correct-ans { background: var(--green); border-color: var(--green); color: white; }
+  .quiz-btn.wrong-ans { background: var(--coral); border-color: var(--coral); color: white; }
+
+  /* WORD BUILDER */
+  .word-builder-sentence {
+    background: var(--teal-light);
+    border: 2px solid var(--teal);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .word-target {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .word-drop-zone {
+    min-height: 52px;
+    background: white;
+    border: 2px dashed var(--teal);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  .word-drop-zone.drag-over { background: var(--teal-light); border-style: solid; }
+  .word-chip {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    font-family: 'Nunito', sans-serif;
+  }
+  .word-chip:hover { border-color: var(--teal); background: var(--teal-light); }
+  .word-chip.in-zone { background: var(--teal); color: white; border-color: var(--teal); }
+  .word-chip.correct-chip { background: var(--green); color: white; border-color: var(--green); }
+  .word-chip.wrong-chip { background: var(--coral); color: white; border-color: var(--coral); }
+  .word-source { display: flex; gap: 8px; flex-wrap: wrap; }
+  .word-feedback { font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 8px; margin-top: 8px; display: none; }
+  .word-feedback.show { display: block; animation: fadeIn 0.3s; }
+  .word-feedback.ok { background: var(--green-light); color: #2d7d38; }
+  .word-feedback.err { background: var(--coral-light); color: #c53030; }
+
+  /* WHEEL */
+  .wheel-container { text-align: center; padding: 20px 0; }
+  .wheel-display {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.3s;
+    box-shadow: 0 8px 32px rgba(102,126,234,0.3);
+    cursor: default;
+    text-align: center;
+  }
+  .wheel-display.spin { animation: spinFlash 0.4s ease; }
+  @keyframes spinFlash { 0%{opacity:0;transform:scale(0.9)} 100%{opacity:1;transform:scale(1)} }
+
+  /* PRESENTATION TEMPLATE */
+  .pres-template { background: var(--yellow-light); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 16px; }
+  .pres-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .pres-label {
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+    min-width: 120px;
+  }
+  .pres-input {
+    flex: 1;
+    min-width: 140px;
+    border: 2px solid var(--yellow);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    background: white;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .pres-input:focus { border-color: #667eea; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-box {
+    width: 28px; height: 28px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    background: white;
+  }
+  .check-box.checked { background: var(--green); border-color: var(--green); }
+
+  /* PROGRESS SELF RATING */
+  .rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .rating-row:last-child { border-bottom: none; }
+  .rating-label { flex: 1; font-size: 14px; font-weight: 600; min-width: 200px; }
+  .rating-scale {
+    display: flex;
+    gap: 4px;
+  }
+  .rating-num {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .rating-num:hover { border-color: #667eea; background: var(--purple-light); }
+  .rating-num.rated { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border-color: transparent; }
+
+  /* SPEED GAME */
+  .speed-display {
+    background: var(--text);
+    color: white;
+    border-radius: var(--radius-sm);
+    padding: 28px;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .speed-question { font-size: 22px; font-weight: 900; font-family: 'Nunito', sans-serif; margin-bottom: 8px; }
+  .speed-timer {
+    font-size: 42px;
+    font-weight: 900;
+    font-family: 'Nunito', sans-serif;
+    color: var(--yellow);
+  }
+  .speed-timer.urgent { color: var(--coral); animation: pulse 0.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  /* MEMORY GAME */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .memory-card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 14px;
+    padding: 18px 14px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.3;
+    position: relative;
+    overflow: hidden;
+  }
+  .memory-card.hidden .card-front { opacity: 0; }
+  .memory-card.hidden::after {
+    content: '?';
+    position: absolute;
+    font-size: 30px;
+    font-weight: 900;
+  }
+
+  /* INTERVIEW GAME */
+  .interview-bubble {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    animation: fadeIn 0.4s ease;
+  }
+  .interview-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+  }
+  .interview-text {
+    background: var(--purple-light);
+    border-radius: 0 16px 16px 16px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    flex: 1;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--text);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 15px;
+    z-index: 999;
+    transition: transform 0.3s ease;
+    font-family: 'Nunito', sans-serif;
+    white-space: nowrap;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* COLOR VARIANTS */
+  .accent-coral .section::before { background: var(--coral); }
+  .accent-teal .section::before { background: var(--teal); }
+  .accent-yellow .section::before { background: var(--yellow); }
+  .accent-green .section::before { background: var(--green); }
+  .accent-blue .section::before { background: var(--blue); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 16px 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-muted);
+  }
+  .nav-tab.active { background: #667eea; border-color: #667eea; color: white; }
+
+  /* UTILS */
+  .text-center { text-align: center; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .flex { display: flex; }
+  .flex-wrap { flex-wrap: wrap; }
+  .gap-8 { gap: 8px; }
+  .score-badge {
+    display: inline-block;
+    background: var(--yellow);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 14px;
+    font-family: 'Nunito', sans-serif;
+    margin-left: 8px;
+  }
+  .divider { border: none; border-top: 2px dashed var(--border); margin: 24px 0; }
+  .tip-box {
+    background: var(--blue-light);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .tip-box strong { color: var(--blue); }
+
+  /* TELEGRAM */
+  .tg-panel {
+    background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+    border: 2px solid #29b6f6;
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    margin-top: 20px;
+    display: none;
+  }
+  .tg-panel.show { display: block; animation: fadeIn 0.3s; }
+  .tg-panel-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: #0277bd; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .tg-status { font-size: 13px; padding: 8px 12px; border-radius: 8px; margin-top: 8px; font-weight: 600; display: none; }
+  .tg-status.show { display: block; }
+  .tg-status.sending { background: #fff9c4; color: #f57f17; }
+  .tg-status.ok { background: var(--green-light); color: #2d7d38; }
+  .tg-status.err { background: var(--coral-light); color: #c53030; }
+  .tg-float {
+    position: fixed;
+    bottom: 80px;
+    right: 16px;
+    z-index: 200;
+    background: #29b6f6;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(41,182,246,0.4);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tg-float:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(41,182,246,0.5); }
+  @media print {
+    .progress-container, .nav-tabs, .btn, .card-actions { display: none !important; }
+    .section { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    body { background: white; }
+  }
+  @media (max-width: 480px) {
+    .match-grid { grid-template-columns: 1fr; }
+    .pres-label { min-width: 100px; font-size: 13px; }
+    .speed-question { font-size: 18px; }
+    .memory-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-emoji">👋</span>
+  <div class="header-badge">Nivel A1.1 · ELE</div>
+  <h1>Información Personal</h1>
+  <p>Сегодня ты научишься рассказывать о себе на испанском.<br>¡Tú puedes! 💪</p>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-container">
+  <div class="progress-label">
+    <span>🎯 Прогресс урока</span>
+    <span id="progress-text">0 / 10</span>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+  <div class="progress-dots">
+    <button class="progress-dot" id="dot-1" onclick="scrollToSection(1)">1</button>
+    <button class="progress-dot" id="dot-2" onclick="scrollToSection(2)">2</button>
+    <button class="progress-dot" id="dot-3" onclick="scrollToSection(3)">3</button>
+    <button class="progress-dot" id="dot-4" onclick="scrollToSection(4)">4</button>
+    <button class="progress-dot" id="dot-5" onclick="scrollToSection(5)">5</button>
+    <button class="progress-dot" id="dot-6" onclick="scrollToSection(6)">6</button>
+    <button class="progress-dot" id="dot-7" onclick="scrollToSection(7)">7</button>
+    <button class="progress-dot" id="dot-8" onclick="scrollToSection(8)">8</button>
+    <button class="progress-dot" id="dot-9" onclick="scrollToSection(9)">9</button>
+    <button class="progress-dot" id="dot-10" onclick="scrollToSection(10)">🏆</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ============ БЛОК 1 — ПРИВЕТСТВИЕ ============ -->
+<div class="section" id="sec-1">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ede9fe">👋</div>
+    <div>
+      <div class="section-title">¡Hola!</div>
+      <div class="section-subtitle">Блок 1 · Добро пожаловать</div>
+    </div>
+  </div>
+  <div class="tip-box">
+    <strong>Сегодня ты научишься:</strong> понимать вопросы о себе, отвечать без перевода в голове и говорить простыми предложениями. 🚀
+  </div>
+  <p style="font-size:15px;line-height:1.8;color:var(--text-muted)">
+    В этом уроке — 8 ключевых вопросов, игры, shadowing и практика. Нажимай кнопки, слушай, повторяй вслух! <br><br>
+    <strong style="color:var(--text)">Главное правило:</strong> не думай на русском — говори сразу! 🗣️
+  </p>
+  <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+    <div style="background:var(--coral-light);border-radius:12px;padding:14px 18px;flex:1;min-width:120px;text-align:center">
+      <div style="font-size:24px">📚</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:4px">8 вопросов</div>
+    </div>
+    <div style="background:var(--teal-light);border-radius:12px;padding:14px 18px;flex:1;min-width:120px;text-align:center">
+      <div style="font-size:24px">🎮</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:4px">5 игр</div>
+    </div>
+    <div style="background:var(--yellow-light);border-radius:12px;padding:14px 18px;flex:1;min-width:120px;text-align:center">
+      <div style="font-size:24px">🎤</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:4px">Shadowing</div>
+    </div>
+    <div style="background:var(--green-light);border-radius:12px;padding:14px 18px;flex:1;min-width:120px;text-align:center">
+      <div style="font-size:24px">🏆</div>
+      <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-top:4px">Прогресс</div>
+    </div>
+  </div>
+  <button class="btn btn-primary btn-big mt-16" onclick="markDone(1)">¡Empezamos! Начнём 🚀</button>
+</div>
+
+<!-- ============ БЛОК 2 — КАРТОЧКИ ============ -->
+<div class="section" id="sec-2">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3c7">🧠</div>
+    <div>
+      <div class="section-title">Las preguntas más importantes</div>
+      <div class="section-subtitle">Блок 2 · Нажми на карточку чтобы раскрыть</div>
+    </div>
+  </div>
+  <div class="q-cards-grid" id="q-cards"></div>
+  <button class="btn btn-primary btn-big mt-16" onclick="markDone(2)">✅ Все изучено!</button>
+</div>
+
+<!-- ============ БЛОК 3 — MATCHING ============ -->
+<div class="section" id="sec-3">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e0f7f6">🎧</div>
+    <div>
+      <div class="section-title">Escucha y relaciona</div>
+      <div class="section-subtitle">Блок 3 · Соедини вопрос с ответом</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Как играть:</strong> нажми вопрос слева, потом ответ справа. Найди пару! 🔗</div>
+  <div class="match-grid" id="match-left-col" style="display:block;margin-bottom:10px"></div>
+  <div style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:10px">⬇️ Ответы</div>
+  <div id="match-right-col" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px"></div>
+  <div id="match-feedback" style="font-size:14px;font-weight:700;text-align:center;min-height:24px"></div>
+  <div style="text-align:center;margin-top:12px">
+    <span style="font-size:13px;color:var(--text-muted)">Счёт: </span>
+    <span id="match-score" style="font-size:18px;font-weight:900;color:#667eea">0</span>
+    <span style="font-size:13px;color:var(--text-muted)"> / 5</span>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-ghost" onclick="resetMatching()" style="flex:1">🔄 Заново</button>
+    <button class="btn btn-primary" onclick="markDone(3)" style="flex:1">✅ Готово!</button>
+  </div>
+</div>
+
+<!-- ============ БЛОК 4 — SHADOWING ============ -->
+<div class="section" id="sec-4">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fce7f3">🗣️</div>
+    <div>
+      <div class="section-title">Repite como un español</div>
+      <div class="section-subtitle">Блок 4 · Shadowing — слушай и повторяй</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Shadowing:</strong> нажми 🔊, слушай фразу, потом нажми 🎤 и повторяй вслух! Не думай — просто говори!</div>
+  <div id="shadow-phrases"></div>
+  <button class="btn btn-primary btn-big mt-16" onclick="markDone(4)">✅ Повторил(а) все фразы!</button>
+</div>
+
+<!-- ============ БЛОК 5 — PREGUNTA O RESPUESTA ============ -->
+<div class="section" id="sec-5">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef9c3">🎯</div>
+    <div>
+      <div class="section-title">¿Pregunta o Respuesta?</div>
+      <div class="section-subtitle">Блок 5 · Определи: вопрос или ответ?</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Правило:</strong> вопросы в испанском начинаются с ¿ и заканчиваются на ?</div>
+  <div id="quiz-items"></div>
+  <div id="quiz-result" style="text-align:center;font-size:16px;font-weight:700;margin-top:12px"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-ghost" onclick="resetQuiz()" style="flex:1">🔄 Заново</button>
+    <button class="btn btn-primary" onclick="markDone(5)" style="flex:1">✅ Готово!</button>
+  </div>
+</div>
+
+<!-- ============ БЛОК 6 — WORD BUILDER ============ -->
+<div class="section" id="sec-6">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e0f7f6">🧩</div>
+    <div>
+      <div class="section-title">Construye la frase</div>
+      <div class="section-subtitle">Блок 6 · Собери предложение из слов</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Как играть:</strong> нажимай на слова в правильном порядке чтобы собрать предложение!</div>
+  <div id="word-builder-container"></div>
+  <button class="btn btn-primary btn-big" onclick="markDone(6)">✅ Все собрал(а)!</button>
+</div>
+
+<!-- ============ БЛОК 7 — КОЛЕСО ============ -->
+<div class="section" id="sec-7">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fce7f3">🎲</div>
+    <div>
+      <div class="section-title">Conversación rápida</div>
+      <div class="section-subtitle">Блок 7 · Случайный вопрос — отвечай вслух!</div>
+    </div>
+  </div>
+  <div class="wheel-container">
+    <div class="wheel-display" id="wheel-display">Нажми кнопку — получи вопрос! 🎲</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="spinWheel()" style="font-size:17px;padding:16px 32px">🎲 Новый вопрос!</button>
+      <button class="btn btn-teal" onclick="speakWheel()">🔊 Послушать</button>
+    </div>
+    <div style="margin-top:16px;font-size:13px;color:var(--text-muted)">Ответь вслух! Не стесняйся 💬</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:16px">
+    <button class="btn btn-primary" onclick="markDone(7)" style="flex:1">✅ Попрактиковал(а)ся!</button>
+  </div>
+</div>
+
+<!-- ============ БЛОК 8 — ПРЕЗЕНТАЦИЯ ============ -->
+<div class="section" id="sec-8">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e6f9e8">🎤</div>
+    <div>
+      <div class="section-title">Mi presentación</div>
+      <div class="section-subtitle">Блок 8 · Заполни шаблон о себе</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Инструкция:</strong> заполни пропуски своими данными. Потом прочитай вслух 3 раза!</div>
+  <div class="pres-template" id="pres-template"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="speakPresentation()">🔊 Читать вслух (TTS)</button>
+    <button class="btn btn-green" onclick="savePresentation()">💾 Сохранить</button>
+    <button class="btn" style="background:#29b6f6;color:white" onclick="sendPresToTg()">✈️ Отправить преподавателю</button>
+    <button class="btn btn-ghost" onclick="markDone(8)">✅ Готово!</button>
+  </div>
+  <div id="pres-saved" style="display:none;margin-top:16px"></div>
+</div>
+
+<!-- ============ БЛОК 9 — RETO FINAL ============ -->
+<div class="section" id="sec-9">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3c7">🎥</div>
+    <div>
+      <div class="section-title">Reto final 🏆</div>
+      <div class="section-subtitle">Блок 9 · Финальное задание</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Задание:</strong> запиши видео 30–60 секунд — расскажи всё о себе на испанском! 🎬</div>
+  <p style="font-size:15px;color:var(--text-muted);margin-bottom:16px;line-height:1.7">
+    Используй шаблон из блока 8. Говори медленно и чётко. Улыбайся! 😊
+  </p>
+  <ul class="checklist" id="reto-checklist">
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> Me llamo...</li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> Soy de...</li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> Vivo en...</li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> Tengo ... años.</li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> Hablo...</li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> Me gusta...</li>
+    <li><div class="check-box" onclick="toggleCheck(this)"></div> 😊 Sonrío cuando hablo</li>
+  </ul>
+  <button class="btn btn-primary btn-big mt-16" onclick="markDone(9)">✅ Видео записано!</button>
+</div>
+
+<!-- ============ БЛОК 10 — ПРОГРЕСС ============ -->
+<div class="section" id="sec-10">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3c7">🏆</div>
+    <div>
+      <div class="section-title">Mi progreso</div>
+      <div class="section-subtitle">Блок 10 · Оцени себя честно</div>
+    </div>
+  </div>
+  <div id="progress-ratings"></div>
+  <div id="total-score" style="text-align:center;margin-top:20px;font-size:22px;font-weight:900;color:#667eea;display:none"></div>
+  <button class="btn btn-green btn-big mt-16" onclick="calcScore()">🏆 Посчитать результат!</button>
+</div>
+
+<!-- ============ ИГРЫ ============ -->
+<hr class="divider">
+<div style="text-align:center;margin-bottom:20px">
+  <div style="font-size:13px;font-weight:700;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px">Дополнительные игры</div>
+  <div style="font-size:28px;font-weight:900;font-family:'Nunito',sans-serif">🎮 Juegos</div>
+</div>
+
+<!-- JUEGO 1 — MEMORY -->
+<div class="section" id="sec-memory">
+  <div class="section-header">
+    <div class="section-icon" style="background:#ede9fe">🎯</div>
+    <div>
+      <div class="section-title">Memory Challenge</div>
+      <div class="section-subtitle">Игра 1 · Запомни и воспроизведи</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Правила:</strong> посмотри фразы 5 секунд → они закроются → вспомни и нажми правильный вариант!</div>
+  <div id="memory-status" style="text-align:center;font-size:14px;font-weight:700;color:var(--text-muted);margin-bottom:12px">Нажми Start чтобы начать!</div>
+  <div class="memory-grid" id="memory-grid"></div>
+  <div id="memory-input-area" style="display:none">
+    <div style="margin-bottom:12px;font-size:15px;font-weight:700">Переведи с русского:</div>
+    <div id="memory-question" style="font-size:18px;font-weight:900;background:var(--purple-light);padding:16px;border-radius:12px;margin-bottom:12px;font-family:'Nunito',sans-serif"></div>
+    <div id="memory-options" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-primary" onclick="startMemory()" style="flex:1">▶ Start</button>
+    <button class="btn btn-ghost" onclick="resetMemory()" style="flex:1">🔄 Reset</button>
+  </div>
+</div>
+
+<!-- JUEGO 2 — SPEED -->
+<div class="section" id="sec-speed">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fef3c7">⚡</div>
+    <div>
+      <div class="section-title">Speed Challenge</div>
+      <div class="section-subtitle">Игра 2 · 5 вопросов за 30 секунд!</div>
+    </div>
+  </div>
+  <div id="speed-game-area">
+    <div class="speed-display">
+      <div class="speed-question" id="speed-q">Готов? Нажми Start! ⚡</div>
+      <div class="speed-timer" id="speed-timer">30</div>
+    </div>
+    <div id="speed-options" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"></div>
+    <div id="speed-result" style="text-align:center;font-size:15px;font-weight:700;min-height:24px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-yellow" onclick="startSpeed()" style="flex:1;font-size:16px">⚡ Start!</button>
+      <button class="btn btn-ghost" onclick="stopSpeed()" style="flex:1">⏹ Stop</button>
+    </div>
+  </div>
+</div>
+
+<!-- JUEGO 3 — INTERVIEW -->
+<div class="section" id="sec-interview">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fce7f3">🎭</div>
+    <div>
+      <div class="section-title">Entrevista en la tele</div>
+      <div class="section-subtitle">Игра 3 · Ты на испанском телевидении!</div>
+    </div>
+  </div>
+  <div class="tip-box"><strong>Сценарий:</strong> тебя пригласили на испанское ток-шоу "¡Hola España!" Ведущая задаёт вопросы — отвечай вслух!</div>
+  <div id="interview-chat"></div>
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="nextQuestion()" style="flex:1">➡ Следующий вопрос</button>
+    <button class="btn btn-coral" onclick="speakLastQ()">🔊 Послушать</button>
+    <button class="btn btn-ghost" onclick="resetInterview()" style="flex:1">🔄 Начать заново</button>
+  </div>
+</div>
+
+<!-- PRINT BUTTON -->
+<div style="text-align:center;margin-top:32px">
+  <button class="btn btn-ghost" onclick="window.print()" style="padding:14px 32px;font-size:15px">🖨️ Распечатать воркбук</button>
+</div>
+
+</div><!-- end main -->
+
+<!-- TELEGRAM FLOAT BUTTON -->
+<button class="tg-float" onclick="sendFullReport()" id="tg-float-btn">
+  ✈️ Отправить в Telegram
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const questions = [
+  { q: "¿Cómo te llamas?", tr: "Как тебя зовут?", ex: "Me llamo María.", exTr: "Меня зовут Мария.", emoji: "👤" },
+  { q: "¿Cómo se llama usted?", tr: "Как вас зовут? (вежливо)", ex: "Me llamo Carlos González.", exTr: "Меня зовут Карлос Гонсалес.", emoji: "🤵" },
+  { q: "¿De dónde eres?", tr: "Откуда ты?", ex: "Soy de España. / Soy de Rusia.", exTr: "Я из Испании. / Я из России.", emoji: "🌍" },
+  { q: "¿Dónde vives?", tr: "Где ты живёшь?", ex: "Vivo en Madrid. / Vivo en Moscú.", exTr: "Я живу в Мадриде. / Я живу в Москве.", emoji: "🏠" },
+  { q: "¿Cuántos años tienes?", tr: "Сколько тебе лет?", ex: "Tengo veinticinco años.", exTr: "Мне двадцать пять лет.", emoji: "🎂" },
+  { q: "¿Qué idiomas hablas?", tr: "На каких языках ты говоришь?", ex: "Hablo ruso y aprendo español.", exTr: "Я говорю по-русски и учу испанский.", emoji: "💬" },
+  { q: "¿Cuál es tu profesión?", tr: "Какая у тебя профессия?", ex: "Soy profesora. / Trabajo como médico.", exTr: "Я учительница. / Я работаю врачом.", emoji: "💼" },
+  { q: "¿Qué te gusta hacer?", tr: "Что тебе нравится делать?", ex: "Me gusta viajar y leer.", exTr: "Мне нравится путешествовать и читать.", emoji: "❤️" },
+];
+
+const shadowPhrases = [
+  { sp: "Hola, me llamo Carlos.", tr: "Привет, меня зовут Карлос." },
+  { sp: "Soy de España.", tr: "Я из Испании." },
+  { sp: "Tengo veinticinco años.", tr: "Мне двадцать пять лет." },
+  { sp: "Vivo en Madrid.", tr: "Я живу в Мадриде." },
+  { sp: "Trabajo como profesor.", tr: "Я работаю учителем." },
+  { sp: "Me gusta viajar.", tr: "Мне нравится путешествовать." },
+];
+
+const matchPairs = [
+  { q: "¿Cómo te llamas?", a: "Me llamo Ana." },
+  { q: "¿De dónde eres?", a: "Soy de México." },
+  { q: "¿Cuántos años tienes?", a: "Tengo 25 años." },
+  { q: "¿Dónde vives?", a: "Vivo en Barcelona." },
+  { q: "¿Qué te gusta hacer?", a: "Me gusta bailar." },
+];
+
+const wordBuilderSentences = [
+  { words: ["Me", "llamo", "Ana"], answer: "Me llamo Ana." },
+  { words: ["años", "Tengo", "veinte"], answer: "Tengo veinte años." },
+  { words: ["de", "España", "Soy"], answer: "Soy de España." },
+  { words: ["en", "Madrid", "Vivo"], answer: "Vivo en Madrid." },
+  { words: ["gusta", "Me", "viajar"], answer: "Me gusta viajar." },
+];
+
+const quizItems = [
+  { text: "¿Cómo te llamas?", type: "pregunta" },
+  { text: "Me llamo Ana.", type: "respuesta" },
+  { text: "¿De dónde eres?", type: "pregunta" },
+  { text: "Tengo veinte años.", type: "respuesta" },
+  { text: "Soy de España.", type: "respuesta" },
+  { text: "¿Dónde vives?", type: "pregunta" },
+  { text: "Vivo en Madrid.", type: "respuesta" },
+  { text: "¿Qué te gusta hacer?", type: "pregunta" },
+];
+
+const presFields = [
+  { label: "Hola. Me llamo", key: "nombre", ph: "tu nombre" },
+  { label: "Soy de", key: "pais", ph: "tu país" },
+  { label: "Vivo en", key: "ciudad", ph: "tu ciudad" },
+  { label: "Tengo", key: "edad", ph: "edad" },
+  { label: "años. Hablo", key: "idiomas", ph: "idiomas" },
+  { label: "Trabajo como", key: "trabajo", ph: "profesión" },
+  { label: "Me gusta", key: "gusta", ph: "actividad" },
+];
+
+const ratingItems = [
+  "Entiendo preguntas sobre mí.",
+  "Puedo responder sin leer.",
+  "Recuerdo vocabulario nuevo.",
+  "Hablo con confianza.",
+];
+
+// ==================== PROGRESS ====================
+let doneBlocks = JSON.parse(localStorage.getItem('infopers_done') || '[]');
+
+function markDone(n) {
+  const isNew = !doneBlocks.includes(n);
+  if (isNew) doneBlocks.push(n);
+  localStorage.setItem('infopers_done', JSON.stringify(doneBlocks));
+  updateProgress();
+  showToast('✅ Блок ' + n + ' завершён! ¡Muy bien!');
+  if (isNew) tgNotifyBlock(n);
+  const next = document.getElementById('sec-' + (n + 1));
+  if (next) setTimeout(() => next.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600);
+}
+
+function updateProgress() {
+  const pct = Math.round((doneBlocks.length / 10) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = doneBlocks.length + ' / 10';
+  for (let i = 1; i <= 10; i++) {
+    const dot = document.getElementById('dot-' + i);
+    if (!dot) continue;
+    dot.className = 'progress-dot' + (doneBlocks.includes(i) ? ' done' : '');
+  }
+}
+
+function scrollToSection(n) {
+  const el = document.getElementById('sec-' + n);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ==================== TTS ====================
+function speak(text, rate=0.85) {
+  if (!window.speechSynthesis) { showToast('⚠️ Озвучка не поддерживается'); return; }
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-ES'; u.rate = rate;
+  const voices = window.speechSynthesis.getVoices();
+  const esVoice = voices.find(v => v.lang.startsWith('es'));
+  if (esVoice) u.voice = esVoice;
+  window.speechSynthesis.speak(u);
+}
+
+window.speechSynthesis && window.speechSynthesis.getVoices();
+window.speechSynthesis && (window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices());
+
+// ==================== TOAST ====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ==================== БЛОК 2 — CARDS ====================
+function buildQCards() {
+  const cont = document.getElementById('q-cards');
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.id = 'qcard-' + i;
+    div.innerHTML = `
+      <div class="q-card-top">
+        <div>
+          <div style="font-size:22px;margin-bottom:4px">${q.emoji}</div>
+          <div class="card-question">${q.q}</div>
+          <div class="card-translation">${q.tr}</div>
+        </div>
+        <button class="card-toggle" onclick="toggleCard(${i})">▼</button>
+      </div>
+      <div class="card-details">
+        <div class="card-example">
+          ${q.ex}
+          <span>${q.exTr}</span>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-coral btn-icon-only" onclick="speak('${q.q.replace(/'/g,"\\'")}',0.8)" title="Слушать вопрос">🔊</button>
+          <button class="btn btn-teal btn-icon-only" onclick="speak('${q.ex.replace(/'/g,"\\'")}',0.8)" title="Слушать ответ">💬</button>
+          <button class="btn btn-ghost" style="font-size:13px" onclick="showToast('🎤 Повторяй вслух: ${q.ex.replace(/'/g,"\\'")}')">🎤 Повторить</button>
+        </div>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+function toggleCard(i) {
+  const card = document.getElementById('qcard-' + i);
+  card.classList.toggle('expanded');
+  const btn = card.querySelector('.card-toggle');
+  btn.textContent = card.classList.contains('expanded') ? '▲' : '▼';
+}
+
+// ==================== БЛОК 3 — MATCHING ====================
+let matchSelected = null;
+let matchScore = 0;
+let matchAnswers = {};
+
+function buildMatching() {
+  const leftCol = document.getElementById('match-left-col');
+  const rightCol = document.getElementById('match-right-col');
+  leftCol.innerHTML = ''; rightCol.innerHTML = '';
+  matchSelected = null; matchScore = 0;
+  document.getElementById('match-score').textContent = '0';
+  document.getElementById('match-feedback').textContent = '';
+
+  const shuffledAnswers = [...matchPairs].map(p => p.a).sort(() => Math.random() - 0.5);
+
+  matchPairs.forEach((pair, i) => {
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.dataset.type = 'q'; div.dataset.idx = i;
+    div.textContent = pair.q;
+    div.style.marginBottom = '10px';
+    div.onclick = () => selectMatchItem(div, 'q', i);
+    leftCol.appendChild(div);
+  });
+
+  shuffledAnswers.forEach((ans, i) => {
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.dataset.type = 'a'; div.dataset.ans = ans;
+    div.textContent = ans;
+    div.onclick = () => selectMatchItem(div, 'a', null, ans);
+    rightCol.appendChild(div);
+  });
+}
+
+function selectMatchItem(el, type, idx, ans) {
+  if (el.classList.contains('correct')) return;
+  if (type === 'q') {
+    document.querySelectorAll('.match-item[data-type="q"]').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected = { el, idx };
+  } else {
+    if (!matchSelected) { showToast('👆 Сначала выбери вопрос!'); return; }
+    const correctAns = matchPairs[matchSelected.idx].a;
+    if (ans === correctAns) {
+      matchSelected.el.classList.remove('selected'); matchSelected.el.classList.add('correct');
+      el.classList.add('correct');
+      matchScore++;
+      document.getElementById('match-score').textContent = matchScore;
+      document.getElementById('match-feedback').textContent = '✅ ¡Correcto! Верно!';
+      document.getElementById('match-feedback').style.color = '#2d7d38';
+      if (matchScore === 5) setTimeout(() => { showToast('🎉 ¡Perfecto! Все пары найдены!'); markDone(3); }, 500);
+    } else {
+      el.classList.add('wrong');
+      matchSelected.el.classList.remove('selected');
+      document.getElementById('match-feedback').textContent = '❌ Не то! Попробуй снова.';
+      document.getElementById('match-feedback').style.color = '#c53030';
+      setTimeout(() => el.classList.remove('wrong'), 600);
+    }
+    matchSelected = null;
+  }
+}
+
+function resetMatching() { matchAnswers = {}; buildMatching(); }
+
+// ==================== БЛОК 4 — SHADOWING ====================
+function buildShadowing() {
+  const cont = document.getElementById('shadow-phrases');
+  shadowPhrases.forEach((ph, i) => {
+    const div = document.createElement('div');
+    div.className = 'shadow-phrase';
+    div.innerHTML = `
+      <div class="shadow-phrase-text">${ph.sp}</div>
+      <div class="shadow-phrase-translation">${ph.tr}</div>
+      <div class="shadow-controls">
+        <button class="btn btn-coral btn-icon-only" onclick="speak('${ph.sp.replace(/'/g,"\\'")}',0.75)">🔊</button>
+        <button class="btn btn-teal btn-icon-only" onclick="speak('${ph.sp.replace(/'/g,"\\'")}',0.6)">🐢</button>
+        <button class="btn btn-ghost" style="font-size:13px" onclick="showToast('🎤 Повторяй: ${ph.sp.replace(/'/g,"\\'")}')">🎤 Повторить</button>
+        <span style="font-size:13px;color:var(--text-muted)">Оцени:</span>
+      </div>
+      <div class="self-rating">
+        <button class="star-btn" onclick="rateStar(this,1)">⭐</button>
+        <button class="star-btn" onclick="rateStar(this,2)">⭐</button>
+        <button class="star-btn" onclick="rateStar(this,3)">⭐</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+function rateStar(btn, n) {
+  const stars = btn.closest('.self-rating').querySelectorAll('.star-btn');
+  stars.forEach((s, i) => s.textContent = i < n ? '⭐' : '☆');
+}
+
+// ==================== БЛОК 5 — QUIZ ====================
+function buildQuiz() {
+  const cont = document.getElementById('quiz-items');
+  quizItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-item';
+    div.id = 'quiz-' + i;
+    div.innerHTML = `
+      <div class="quiz-item-text">${item.text}</div>
+      <div class="quiz-btns">
+        <button class="quiz-btn" data-ans="pregunta" data-correct="${item.type}" onclick="checkQuizItem(this,${i})">Pregunta ❓</button>
+        <button class="quiz-btn" data-ans="respuesta" data-correct="${item.type}" onclick="checkQuizItem(this,${i})">Respuesta 💬</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+function checkQuizItem(btn, i) {
+  const btns = btn.closest('.quiz-btns').querySelectorAll('.quiz-btn');
+  btns.forEach(b => b.classList.remove('selected-pregunta','selected-respuesta','correct-ans','wrong-ans'));
+  const correct = btn.dataset.correct;
+  const ans = btn.dataset.ans;
+  if (ans === correct) { btn.classList.add('correct-ans'); showToast('✅ ¡Correcto!'); }
+  else { btn.classList.add('wrong-ans'); btns.forEach(b => { if (b.dataset.ans === correct) b.classList.add('correct-ans'); }); showToast('❌ Неверно! Посмотри правильный ответ.'); }
+}
+
+function resetQuiz() {
+  document.getElementById('quiz-items').innerHTML = '';
+  buildQuiz();
+}
+
+// ==================== БЛОК 6 — WORD BUILDER ====================
+let wbState = [];
+
+function buildWordBuilder() {
+  const cont = document.getElementById('word-builder-container');
+  wordBuilderSentences.forEach((s, si) => {
+    wbState[si] = [];
+    const shuffled = [...s.words].sort(() => Math.random() - 0.5);
+    const div = document.createElement('div');
+    div.className = 'word-builder-sentence';
+    div.innerHTML = `
+      <div class="word-target">Составь предложение: <strong>${s.answer}</strong></div>
+      <div class="word-drop-zone" id="zone-${si}" onclick="handleZoneClick(event,${si})"></div>
+      <div class="word-source" id="source-${si}">
+        ${shuffled.map((w,wi) => `<div class="word-chip" id="chip-${si}-${wi}" onclick="addWord(${si},${wi},'${w}')">${w}</div>`).join('')}
+      </div>
+      <div class="word-feedback" id="fb-${si}"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-teal" onclick="checkSentence(${si},'${s.answer}')">✔ Проверить</button>
+        <button class="btn btn-ghost" onclick="resetSentence(${si})">🔄</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+function addWord(si, wi, word) {
+  const chip = document.getElementById(`chip-${si}-${wi}`);
+  if (chip.classList.contains('in-zone')) return;
+  chip.classList.add('in-zone');
+  wbState[si].push({ wi, word });
+  updateZone(si);
+}
+
+function updateZone(si) {
+  const zone = document.getElementById('zone-' + si);
+  zone.innerHTML = wbState[si].map(item => `<div class="word-chip in-zone" onclick="removeWord(${si},${item.wi},'${item.word}')">${item.word}</div>`).join('');
+}
+
+function removeWord(si, wi, word) {
+  wbState[si] = wbState[si].filter(item => item.wi !== wi);
+  const chip = document.getElementById(`chip-${si}-${wi}`);
+  if (chip) chip.classList.remove('in-zone');
+  updateZone(si);
+}
+
+function checkSentence(si, answer) {
+  const built = wbState[si].map(i => i.word).join(' ') + '.';
+  const fb = document.getElementById('fb-' + si);
+  if (built.toLowerCase() === answer.toLowerCase()) {
+    fb.textContent = '✅ ¡Perfecto! Правильно!'; fb.className = 'word-feedback show ok';
+    showToast('🎉 ¡Muy bien!');
+  } else {
+    fb.textContent = '❌ Не совсем. Попробуй ещё раз!'; fb.className = 'word-feedback show err';
+  }
+}
+
+function resetSentence(si) {
+  wbState[si] = [];
+  document.getElementById('zone-' + si).innerHTML = '';
+  document.querySelectorAll(`[id^="chip-${si}-"]`).forEach(c => c.classList.remove('in-zone','correct-chip','wrong-chip'));
+  const fb = document.getElementById('fb-' + si);
+  fb.className = 'word-feedback';
+}
+
+// ==================== БЛОК 7 — WHEEL ====================
+let wheelCurrent = '';
+function spinWheel() {
+  const allQ = questions.map(q => q.q);
+  const rnd = allQ[Math.floor(Math.random() * allQ.length)];
+  wheelCurrent = rnd;
+  const disp = document.getElementById('wheel-display');
+  disp.classList.remove('spin');
+  void disp.offsetWidth;
+  disp.classList.add('spin');
+  const tr = questions.find(q => q.q === rnd)?.tr || '';
+  disp.innerHTML = `${rnd}<br><span style="font-size:14px;opacity:0.7;font-weight:400">${tr}</span>`;
+}
+
+function speakWheel() {
+  if (wheelCurrent) speak(wheelCurrent, 0.8);
+  else showToast('👆 Сначала нажми "Новый вопрос"!');
+}
+
+// ==================== БЛОК 8 — PRESENTATION ====================
+function buildPresentation() {
+  const cont = document.getElementById('pres-template');
+  presFields.forEach(f => {
+    const line = document.createElement('div');
+    line.className = 'pres-line';
+    line.innerHTML = `<span class="pres-label">${f.label}</span><input class="pres-input" id="pres-${f.key}" placeholder="${f.ph}" oninput="savePres()">`;
+    cont.appendChild(line);
+  });
+  const last = document.createElement('div');
+  last.style.cssText = 'font-size:16px;font-weight:700;padding:8px 0;color:var(--text)';
+  last.textContent = 'Mucho gusto. 🤝';
+  cont.appendChild(last);
+  loadPres();
+}
+
+function savePres() {
+  const data = {};
+  presFields.forEach(f => { data[f.key] = document.getElementById('pres-' + f.key)?.value || ''; });
+  localStorage.setItem('infopers_pres', JSON.stringify(data));
+}
+
+function loadPres() {
+  const data = JSON.parse(localStorage.getItem('infopers_pres') || '{}');
+  presFields.forEach(f => { const el = document.getElementById('pres-' + f.key); if (el && data[f.key]) el.value = data[f.key]; });
+}
+
+function savePresentation() {
+  savePres();
+  const text = buildPresText();
+  const saved = document.getElementById('pres-saved');
+  saved.style.display = 'block';
+  saved.innerHTML = `<div style="background:var(--green-light);border-radius:12px;padding:16px;font-size:15px;line-height:1.8;border-left:3px solid var(--green)"><strong>💾 Твоя презентация:</strong><br><br>${text.replace(/\n/g,'<br>')}</div>`;
+  showToast('💾 Сохранено!');
+}
+
+function buildPresText() {
+  const data = {};
+  presFields.forEach(f => { data[f.key] = document.getElementById('pres-' + f.key)?.value || '___'; });
+  return `Hola.\nMe llamo ${data.nombre}.\nSoy de ${data.pais}.\nVivo en ${data.ciudad}.\nTengo ${data.edad} años.\nHablo ${data.idiomas}.\nTrabajo como ${data.trabajo}.\nMe gusta ${data.gusta}.\nMucho gusto.`;
+}
+
+function speakPresentation() {
+  speak(buildPresText().replace(/\n/g, ' '), 0.8);
+}
+
+// ==================== БЛОК 10 — RATINGS ====================
+function buildRatings() {
+  const cont = document.getElementById('progress-ratings');
+  ratingItems.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'rating-row';
+    const nums = Array.from({length:10},(_,n) => `<div class="rating-num" id="rat-${i}-${n+1}" onclick="setRating(${i},${n+1})">${n+1}</div>`).join('');
+    row.innerHTML = `<div class="rating-label">${item}</div><div class="rating-scale">${nums}</div>`;
+    cont.appendChild(row);
+  });
+}
+
+function setRating(i, n) {
+  for (let k = 1; k <= 10; k++) {
+    const el = document.getElementById(`rat-${i}-${k}`);
+    if (el) el.className = 'rating-num' + (k <= n ? ' rated' : '');
+  }
+  localStorage.setItem(`infopers_rat_${i}`, n);
+}
+
+function calcScore() {
+  let total = 0, count = 0;
+  for (let i = 0; i < ratingItems.length; i++) {
+    const v = parseInt(localStorage.getItem(`infopers_rat_${i}`) || '0');
+    total += v; count++;
+  }
+  const avg = count ? Math.round(total / count * 10) / 10 : 0;
+  const el = document.getElementById('total-score');
+  el.style.display = 'block';
+  el.innerHTML = `🏆 Твой результат: <strong>${avg}/10</strong>${avg >= 7 ? ' ¡Excelente! 🌟' : avg >= 4 ? ' ¡Bien! 👍' : ' Продолжай! 💪'}`;
+  markDone(10);
+}
+
+// ==================== MEMORY GAME ====================
+const memoryPairs = [
+  { q: "¿Cómo te llamas?", a: "Как тебя зовут?" },
+  { q: "¿De dónde eres?", a: "Откуда ты?" },
+  { q: "¿Cuántos años tienes?", a: "Сколько тебе лет?" },
+  { q: "¿Dónde vives?", a: "Где ты живёшь?" },
+  { q: "¿Qué te gusta hacer?", a: "Что тебе нравится?" },
+  { q: "Me llamo Ana.", a: "Меня зовут Ана." },
+  { q: "Tengo veinte años.", a: "Мне двадцать лет." },
+  { q: "Soy de España.", a: "Я из Испании." },
+];
+
+let memoryMode = 'idle', memoryQIdx = 0, memoryCorrect = 0;
+
+function buildMemoryCards() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  const shown = memoryPairs.slice(0, 6);
+  shown.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'memory-card';
+    card.textContent = p.q;
+    grid.appendChild(card);
+  });
+}
+
+function startMemory() {
+  document.getElementById('memory-input-area').style.display = 'none';
+  buildMemoryCards();
+  document.getElementById('memory-status').textContent = '👀 Запоминай! 5 секунд...';
+  let t = 5;
+  const iv = setInterval(() => {
+    t--;
+    document.getElementById('memory-status').textContent = `👀 Запоминай! ${t}...`;
+    if (t <= 0) {
+      clearInterval(iv);
+      document.querySelectorAll('.memory-card').forEach(c => c.classList.add('hidden'));
+      document.getElementById('memory-status').textContent = '🧠 Теперь переводи!';
+      memoryMode = 'quiz'; memoryQIdx = 0; memoryCorrect = 0;
+      showMemoryQuestion();
+    }
+  }, 1000);
+}
+
+function showMemoryQuestion() {
+  const pairs = memoryPairs.slice(0, 6);
+  if (memoryQIdx >= pairs.length) {
+    document.getElementById('memory-input-area').style.display = 'none';
+    const res = `${memoryCorrect}/${pairs.length}`;
+    document.getElementById('memory-status').textContent = `🏆 Готово! Правильно: ${res}`;
+    localStorage.setItem('infopers_mem_best', res);
+    return;
+  }
+  const target = pairs[memoryQIdx];
+  const options = [target, ...pairs.filter((_,i) => i !== memoryQIdx).sort(() => Math.random()-0.5).slice(0,3)].sort(() => Math.random()-0.5);
+  document.getElementById('memory-question').textContent = target.a;
+  document.getElementById('memory-input-area').style.display = 'block';
+  const optCont = document.getElementById('memory-options');
+  optCont.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn'; btn.textContent = opt.q;
+    btn.style.cssText = 'text-align:left;padding:12px;border-radius:10px;font-size:13px';
+    btn.onclick = () => {
+      if (opt.q === target.q) { btn.classList.add('correct-ans'); memoryCorrect++; showToast('✅ Верно!'); }
+      else { btn.classList.add('wrong-ans'); showToast('❌ Неверно!'); }
+      optCont.querySelectorAll('.quiz-btn').forEach(b => b.onclick = null);
+      setTimeout(() => { memoryQIdx++; showMemoryQuestion(); }, 1000);
+    };
+    optCont.appendChild(btn);
+  });
+}
+
+function resetMemory() {
+  memoryMode = 'idle';
+  document.getElementById('memory-input-area').style.display = 'none';
+  document.getElementById('memory-status').textContent = 'Нажми Start чтобы начать!';
+  document.getElementById('memory-grid').innerHTML = '';
+}
+
+// ==================== SPEED GAME ====================
+let speedTimer = null, speedTime = 30, speedQ = 0, speedCorrect = 0;
+const speedData = [
+  { q: "Me llamo →", opts: ["Как тебя зовут?", "Меня зовут", "Я живу", "Мне лет"], correct: 1 },
+  { q: "Tengo años →", opts: ["Откуда ты?", "Как тебя зовут?", "Мне ... лет", "Я из"], correct: 2 },
+  { q: "Soy de →", opts: ["Я живу", "Я из", "Мне нравится", "Я говорю"], correct: 1 },
+  { q: "Vivo en →", opts: ["Я из", "Я работаю", "Я живу в", "Мне лет"], correct: 2 },
+  { q: "Me gusta →", opts: ["Мне нравится", "Меня зовут", "Я из", "Мне лет"], correct: 0 },
+];
+
+function startSpeed() {
+  stopSpeed();
+  speedQ = 0; speedCorrect = 0; speedTime = 30;
+  document.getElementById('speed-result').textContent = '';
+  document.getElementById('speed-timer').className = 'speed-timer';
+  showSpeedQ();
+  speedTimer = setInterval(() => {
+    speedTime--;
+    document.getElementById('speed-timer').textContent = speedTime;
+    if (speedTime <= 5) document.getElementById('speed-timer').className = 'speed-timer urgent';
+    if (speedTime <= 0) endSpeed();
+  }, 1000);
+}
+
+function showSpeedQ() {
+  if (speedQ >= speedData.length) { endSpeed(); return; }
+  const d = speedData[speedQ];
+  document.getElementById('speed-q').textContent = d.q;
+  const cont = document.getElementById('speed-options');
+  cont.innerHTML = '';
+  d.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-btn'; btn.textContent = opt;
+    btn.style.cssText = 'padding:14px;border-radius:12px;font-size:14px;text-align:center';
+    btn.onclick = () => {
+      if (i === d.correct) { btn.classList.add('correct-ans'); speedCorrect++; showToast('✅ +1'); }
+      else { btn.classList.add('wrong-ans'); showToast('❌'); }
+      cont.querySelectorAll('.quiz-btn').forEach(b => b.onclick = null);
+      speedQ++;
+      setTimeout(showSpeedQ, 600);
+    };
+    cont.appendChild(btn);
+  });
+}
+
+function endSpeed() {
+  stopSpeed();
+  document.getElementById('speed-q').textContent = 'Время вышло! ⏱';
+  document.getElementById('speed-options').innerHTML = '';
+  const elapsed = 30 - speedTime;
+  const result = `${speedCorrect}/${speedData.length} за ${elapsed} сек`;
+  document.getElementById('speed-result').textContent = `🏆 Результат: ${result}`;
+  showToast(`⚡ Игра окончена! ${speedCorrect}/${speedData.length}`);
+  localStorage.setItem('infopers_speed_best', result);
+}
+
+function stopSpeed() {
+  if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+}
+
+// ==================== INTERVIEW GAME ====================
+let interviewIdx = 0;
+const interviewQs = questions.map(q => ({ q: q.q, tr: q.tr }));
+
+function buildInterview() {
+  interviewIdx = 0;
+  document.getElementById('interview-chat').innerHTML = '';
+  addInterviewBubble("¡Hola! Bienvenido a «¡Hola España!» 🎬 Soy la periodista Elena. Vamos a empezar la entrevista...", "(Добро пожаловать! Я журналист. Начнём интервью!)");
+}
+
+function addInterviewBubble(text, tr) {
+  const cont = document.getElementById('interview-chat');
+  const div = document.createElement('div');
+  div.className = 'interview-bubble';
+  div.innerHTML = `
+    <div class="interview-avatar">🎙</div>
+    <div class="interview-text">${text}<br><span style="font-size:12px;font-weight:400;color:var(--text-muted)">${tr}</span></div>`;
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function nextQuestion() {
+  if (interviewIdx >= interviewQs.length) {
+    addInterviewBubble("¡Muchas gracias! Ha sido un placer. ¡Hasta luego! 👋", "Большое спасибо! Было приятно!");
+    showToast('🎉 Интервью завершено!');
+    return;
+  }
+  const q = interviewQs[interviewIdx];
+  addInterviewBubble(q.q, q.tr);
+  interviewIdx++;
+  setTimeout(() => speak(q.q, 0.85), 300);
+}
+
+let lastQForSpeech = '';
+function speakLastQ() {
+  const qs = interviewQs.slice(0, interviewIdx);
+  if (qs.length > 0) speak(qs[qs.length - 1].q, 0.85);
+}
+
+function resetInterview() { buildInterview(); }
+
+// ==================== CHECK BOX ====================
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ==================== TELEGRAM ====================
+const TG_TOKEN = '8753603224:AAERO0qfnPZmdIgETMyIs-UNAz_Iu-W1a3w';
+const TG_CHAT  = '396389345';
+
+async function tgSend(text) {
+  const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      chat_id: TG_CHAT,
+      text: text,
+      parse_mode: 'HTML'
+    })
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// Собрать отчёт и отправить
+async function sendFullReport() {
+  const btn = document.getElementById('tg-float-btn');
+  btn.textContent = '⏳ Отправляю...';
+  btn.disabled = true;
+
+  // 1. Прогресс по блокам
+  const done = JSON.parse(localStorage.getItem('infopers_done') || '[]');
+  const blockNames = {
+    1:'Введение',2:'Карточки',3:'Matching',4:'Shadowing',
+    5:'Pregunta/Respuesta',6:'Конструктор',7:'Колесо',
+    8:'Презентация',9:'Рeto final',10:'Самооценка'
+  };
+  const blockLines = Array.from({length:10},(_,i)=>i+1)
+    .map(n => `${done.includes(n)?'✅':'⬜'} Блок ${n}: ${blockNames[n]}`)
+    .join('\n');
+
+  // 2. Презентация
+  const presData = JSON.parse(localStorage.getItem('infopers_pres') || '{}');
+  const presKeys = ['nombre','pais','ciudad','edad','idiomas','trabajo','gusta'];
+  const presLabels = ['Имя','Страна','Город','Возраст','Языки','Профессия','Хобби'];
+  const presLines = presKeys.map((k,i) => presData[k] ? `${presLabels[i]}: ${presData[k]}` : null)
+    .filter(Boolean).join('\n');
+
+  // 3. Самооценка
+  const ratLabels = ['Понимаю вопросы','Отвечаю без подглядывания','Помню слова','Говорю уверенно'];
+  const ratLines = ratLabels.map((l,i) => {
+    const v = localStorage.getItem(`infopers_rat_${i}`) || '—';
+    const bar = v !== '—' ? '▓'.repeat(parseInt(v)) + '░'.repeat(10-parseInt(v)) : '—';
+    return `${l}: ${v}/10 ${bar}`;
+  }).join('\n');
+
+  // 4. Игры
+  const speedBest = localStorage.getItem('infopers_speed_best') || '—';
+  const memBest   = localStorage.getItem('infopers_mem_best')   || '—';
+
+  const now = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' });
+
+  const msg =
+`📚 <b>Información Personal — A1.1</b>
+🕐 ${now}
+
+━━━━━━━━━━━━━━━━
+📋 <b>ПРОГРЕСС ПО БЛОКАМ</b>
+${blockLines}
+Завершено: ${done.length}/10 блоков
+
+━━━━━━━━━━━━━━━━
+🎤 <b>МОЯ ПРЕЗЕНТАЦИЯ</b>
+${presLines || '(не заполнено)'}
+
+━━━━━━━━━━━━━━━━
+🏆 <b>САМООЦЕНКА</b>
+${ratLines}
+
+━━━━━━━━━━━━━━━━
+⚡ <b>ИГРЫ</b>
+Speed Challenge: ${speedBest}
+Memory Challenge: ${memBest}
+
+#informacion_personal #A1 #español`;
+
+  try {
+    await tgSend(msg);
+    btn.textContent = '✅ Отправлено!';
+    btn.style.background = '#43a047';
+    showToast('✈️ Результаты отправлены преподавателю!');
+    setTimeout(() => {
+      btn.textContent = '✈️ Отправить в Telegram';
+      btn.style.background = '#29b6f6';
+      btn.disabled = false;
+    }, 3000);
+  } catch(e) {
+    btn.textContent = '❌ Ошибка — повтори';
+    btn.style.background = '#e53935';
+    btn.disabled = false;
+    showToast('❌ Не удалось отправить. Проверь интернет.');
+    console.error('TG error:', e);
+  }
+}
+
+// Авто-отправка при завершении блока (тихая)
+async function tgNotifyBlock(n) {
+  const blockNames = {
+    1:'Введение',2:'Карточки',3:'Matching',4:'Shadowing',
+    5:'Pregunta/Respuesta',6:'Конструктор',7:'Колесо',
+    8:'Презентация',9:'Reto final',10:'Самооценка'
+  };
+  const done = JSON.parse(localStorage.getItem('infopers_done') || '[]');
+  try {
+    await tgSend(`✅ Блок ${n} завершён: <b>${blockNames[n]}</b>\n📊 Прогресс: ${done.length}/10 блоков\n#A1 #informacion_personal`);
+  } catch(e) { /* тихо */ }
+}
+
+// Отправка презентации отдельно
+async function sendPresToTg() {
+  const text = buildPresText();
+  if (text.includes('___')) {
+    showToast('⚠️ Заполни все поля сначала!'); return;
+  }
+  try {
+    await tgSend(`🎤 <b>Презентация ученика:</b>\n\n<i>${text.replace(/\n/g,'&#10;')}</i>\n\n#presentacion #A1`);
+    showToast('✈️ Презентация отправлена!');
+  } catch(e) { showToast('❌ Ошибка отправки'); }
+}
+
+// ==================== INIT ====================
+window.onload = function() {
+  buildQCards();
+  buildMatching();
+  buildShadowing();
+  buildQuiz();
+  buildWordBuilder();
+  buildPresentation();
+  buildRatings();
+  buildMemoryCards();
+  buildInterview();
+  updateProgress();
+};
+</script>
+</body>
+</html>
